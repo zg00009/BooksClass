@@ -1,0 +1,88 @@
+﻿@model IEnumerable<BooksFinal.Models.CartItem>
+
+<style>
+    .page {
+        max-width: 900px;
+        margin: 40px auto;
+        font-family: Arial;
+    }
+
+    .card {
+        background: white;
+        padding: 30px;
+        border-radius: 12px;
+        border: 1px solid #ddd;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+    }
+
+    th {
+        background: #222;
+        color: white;
+        padding: 12px;
+    }
+
+    td {
+        padding: 12px;
+        border-bottom: 1px solid #ddd;
+    }
+
+    .btn {
+        padding: 10px 15px;
+        background: #0d6efd;
+        color: white;
+        border-radius: 6px;
+        text-decoration: none;
+        margin-right: 5px;
+    }
+
+    .danger {
+        background: #dc3545;
+    }
+
+    .success {
+        background: #198754;
+    }
+</style>
+
+<div class="page">
+    <div class="card">
+
+        <h1>Shopping Cart</h1>
+
+        @if (!Model.Any())
+        {
+            <p>Cart is empty.</p>
+        }
+        else
+        {
+            <table>
+                <tr>
+                    <th>Book</th>
+                    <th>Quantity</th>
+                    <th>Actions</th>
+                </tr>
+
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.Book?.Title</td>
+                        <td>@item.Quantity</td>
+                        <td>
+                            <a class="btn danger" asp-action="Remove" asp-route-id="@item.CartItemId">Remove</a>
+                        </td>
+                    </tr>
+                }
+            </table>
+
+            <br />
+
+            <a class="btn success" asp-controller="Orders" asp-action="PlaceOrder">Place Order</a>
+        }
+
+    </div>
+</div>

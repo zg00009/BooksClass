@@ -1,0 +1,33 @@
+@model BooksFinal.Models.Book
+
+<h1>Edit Book</h1>
+
+<form asp-action="Edit">
+    <input type="hidden" asp-for="BookId" />
+
+    <p>
+        <label asp-for="Title"></label><br />
+        <input asp-for="Title" />
+    </p>
+
+    <p>
+        <label asp-for="Author"></label><br />
+        <input asp-for="Author" />
+    </p>
+
+    <p>
+        <label asp-for="Price"></label><br />
+        <input asp-for="Price" />
+    </p>
+
+    <p>
+        <label asp-for="CategoryId"></label><br />
+        <select asp-for="CategoryId" asp-items="ViewBag.CategoryId"></select>
+    </p>
+
+    <input type="submit" value="Save" />
+</form>
+
+<p>
+    <a asp-action="Index">Back to Books</a>
+</p>

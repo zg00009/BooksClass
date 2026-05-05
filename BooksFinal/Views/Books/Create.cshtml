@@ -1,0 +1,54 @@
+@model BooksFinal.Models.Book
+
+<style>
+    .page {
+        max-width: 600px;
+        margin: 40px auto;
+        font-family: Arial;
+    }
+
+    .card {
+        background: white;
+        padding: 30px;
+        border-radius: 12px;
+        border: 1px solid #ddd;
+    }
+
+    input, select {
+        width: 100%;
+        padding: 10px;
+        margin-bottom: 15px;
+    }
+
+    .btn {
+        padding: 10px 15px;
+        background: #0d6efd;
+        color: white;
+        border-radius: 6px;
+        text-decoration: none;
+    }
+</style>
+
+<div class="page">
+    <div class="card">
+
+        <h1>Add Book</h1>
+
+        <form asp-action="Create">
+            <label>Title</label>
+            <input asp-for="Title" />
+
+            <label>Author</label>
+            <input asp-for="Author" />
+
+            <label>Price</label>
+            <input asp-for="Price" />
+
+            <label>Category</label>
+            <select asp-for="CategoryId" asp-items="ViewBag.CategoryId"></select>
+
+            <button class="btn" type="submit">Create</button>
+        </form>
+
+    </div>
+</div>

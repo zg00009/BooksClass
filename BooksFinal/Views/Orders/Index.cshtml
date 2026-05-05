@@ -1,0 +1,95 @@
+﻿@model IEnumerable<BooksFinal.Models.Order>
+
+<style>
+    .page {
+        max-width: 1000px;
+        margin: 40px auto;
+        font-family: Arial, sans-serif;
+    }
+
+    .card {
+        background: white;
+        padding: 30px;
+        border-radius: 12px;
+        border: 1px solid #ddd;
+        box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+        margin-bottom: 25px;
+    }
+
+    h1 {
+        margin-bottom: 25px;
+    }
+
+    h3 {
+        margin-top: 0;
+        color: #222;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 15px;
+    }
+
+    th {
+        background: #222;
+        color: white;
+        padding: 12px;
+        text-align: left;
+    }
+
+    td {
+        padding: 12px;
+        border-bottom: 1px solid #ddd;
+    }
+
+    .btn {
+        display: inline-block;
+        padding: 10px 16px;
+        background: #0d6efd;
+        color: white;
+        border-radius: 6px;
+        text-decoration: none;
+        font-weight: bold;
+    }
+</style>
+
+<div class="page">
+    <h1>Orders</h1>
+
+    @if (!Model.Any())
+    {
+        <div class="card">
+            <p>No orders have been placed yet.</p>
+        </div>
+    }
+    else
+    {
+        @foreach (var order in Model)
+        {
+            <div class="card">
+                <h3>Order #@order.OrderId</h3>
+                <p><strong>Date:</strong> @order.OrderDate</p>
+
+                <table>
+                    <tr>
+                        <th>Book</th>
+                        <th>Author</th>
+                        <th>Quantity</th>
+                    </tr>
+
+                    @foreach (var detail in order.OrderDetails)
+                    {
+                        <tr>
+                            <td>@detail.Book?.Title</td>
+                            <td>@detail.Book?.Author</td>
+                            <td>@detail.Quantity</td>
+                        </tr>
+                    }
+                </table>
+            </div>
+        }
+    }
+
+    <a class="btn" asp-controller="Home" asp-action="Index">Back to Home</a>
+</div>

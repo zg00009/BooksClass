@@ -1,0 +1,144 @@
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f8;
+    margin: 0;
+    color: #222;
+}
+
+main, .container {
+    max-width: 1100px;
+    margin: 35px auto;
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+}
+
+h1, h2, h3 {
+    margin-top: 0;
+    color: #222;
+}
+
+a {
+    color: #0d6efd;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+    a:hover {
+        text-decoration: underline;
+    }
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    background: white;
+}
+
+th {
+    background: #222;
+    color: white;
+    padding: 12px;
+    text-align: left;
+}
+
+td {
+    padding: 12px;
+    border-bottom: 1px solid #ddd;
+}
+
+input, select {
+    padding: 9px;
+    width: 300px;
+    max-width: 100%;
+    margin-top: 5px;
+    margin-bottom: 15px;
+}
+
+    input[type="submit"], button, .btn {
+        background: #0d6efd;
+        color: white;
+        border: none;
+        padding: 10px 16px;
+        border-radius: 6px;
+        cursor: pointer;
+        font-weight: bold;
+        width: auto;
+    }
+
+        input[type="submit"]:hover, button:hover, .btn:hover {
+            background: #084298;
+            text-decoration: none;
+        }
+
+nav, header {
+    background: #222;
+    color: white;
+    padding: 14px 25px;
+}
+
+    nav a, header a {
+        color: white;
+        margin-right: 15px;
+    }
+
+footer {
+    text-align: center;
+    margin-top: 30px;
+    color: #666;
+}
+.page-card {
+    max-width: 1000px;
+    margin: 40px auto;
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+    font-family: Arial, sans-serif;
+}
+
+    .page-card h1 {
+        margin-top: 0;
+    }
+
+    .page-card table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+    }
+
+    .page-card th {
+        background: #222;
+        color: white;
+        padding: 12px;
+        text-align: left;
+    }
+
+    .page-card td {
+        padding: 12px;
+        border-bottom: 1px solid #ddd;
+    }
+
+.btn {
+    display: inline-block;
+    padding: 10px 16px;
+    background: #0d6efd;
+    color: white;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+    margin: 5px 5px 5px 0;
+}
+
+    .btn.secondary {
+        background: #6c757d;
+    }
+
+.order-box {
+    border: 1px solid #ddd;
+    padding: 18px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    background: #f8f9fa;
+}

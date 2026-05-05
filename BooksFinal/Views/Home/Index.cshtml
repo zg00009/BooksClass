@@ -1,0 +1,66 @@
+﻿<style>
+    .home-container {
+        max-width: 900px;
+        margin: 60px auto;
+        font-family: Arial, sans-serif;
+    }
+
+    .card {
+        background: #f8f9fa;
+        border: 1px solid #ddd;
+        border-radius: 12px;
+        padding: 35px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+
+    h1 {
+        margin-top: 0;
+        color: #222;
+    }
+
+    p {
+        font-size: 18px;
+        color: #555;
+    }
+
+    .button-row {
+        margin-top: 25px;
+    }
+
+        .button-row a {
+            display: inline-block;
+            margin: 8px 8px 8px 0;
+            padding: 12px 18px;
+            background: #0d6efd;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: bold;
+        }
+
+            .button-row a.secondary {
+                background: #6c757d;
+            }
+
+            .button-row a.success {
+                background: #198754;
+            }
+</style>
+
+<div class="home-container">
+    <div class="card">
+        <h1>BooksClass</h1>
+
+       
+
+        <div class="button-row">
+            <a asp-controller="Books" asp-action="Index">View Books</a>
+            <a class="success" asp-controller="Books" asp-action="Create">Add Book</a>
+
+            <a class="secondary" asp-controller="Categories" asp-action="Index">View Categories</a>
+            <a class="secondary" asp-controller="Categories" asp-action="Create">Add Category</a>
+
+            <a class="success" asp-controller="Cart" asp-action="Index">View Cart</a>
+            <a class="secondary" asp-controller="Orders" asp-action="Index">View Orders</a>
+        </div>
+</div>

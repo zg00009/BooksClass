@@ -1,0 +1,64 @@
+@model IEnumerable<BooksFinal.Models.Category>
+
+<style>
+    .page {
+        max-width: 800px;
+        margin: 40px auto;
+        font-family: Arial;
+    }
+
+    .card {
+        background: white;
+        padding: 30px;
+        border-radius: 12px;
+        border: 1px solid #ddd;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+    }
+
+    th {
+        background: #222;
+        color: white;
+        padding: 12px;
+    }
+
+    td {
+        padding: 12px;
+        border-bottom: 1px solid #ddd;
+    }
+
+    .btn {
+        padding: 10px 15px;
+        background: #0d6efd;
+        color: white;
+        border-radius: 6px;
+        text-decoration: none;
+    }
+</style>
+
+<div class="page">
+    <div class="card">
+
+        <h1>Categories</h1>
+
+        <a class="btn" asp-action="Create">Add Category</a>
+
+        <table>
+            <tr>
+                <th>Name</th>
+            </tr>
+
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.Name</td>
+                </tr>
+            }
+        </table>
+
+    </div>
+</div>

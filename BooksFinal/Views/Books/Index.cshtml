@@ -1,0 +1,86 @@
+﻿@model IEnumerable<BooksFinal.Models.Book>
+
+<style>
+    .page {
+        max-width: 1000px;
+        margin: 40px auto;
+        font-family: Arial;
+    }
+
+    .card {
+        background: white;
+        padding: 30px;
+        border-radius: 12px;
+        border: 1px solid #ddd;
+        box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+    }
+
+    th {
+        background: #222;
+        color: white;
+        padding: 12px;
+    }
+
+    td {
+        padding: 12px;
+        border-bottom: 1px solid #ddd;
+    }
+
+    .btn {
+        padding: 10px 15px;
+        background: #0d6efd;
+        color: white;
+        border-radius: 6px;
+        text-decoration: none;
+        margin-right: 5px;
+    }
+
+    .success {
+        background: #198754;
+    }
+
+    .danger {
+        background: #dc3545;
+    }
+</style>
+
+<div class="page">
+    <div class="card">
+
+        <h1>Books</h1>
+
+        <a class="btn success" asp-action="Create">Add Book</a>
+
+        <table>
+            <tr>
+                <th>Title</th>
+                <th>Author</th>
+                <th>Price</th>
+                <th>Category</th>
+                <th>Actions</th>
+            </tr>
+
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.Title</td>
+                    <td>@item.Author</td>
+                    <td>$@item.Price</td>
+                    <td>@item.Category?.Name</td>
+                    <td>
+                        <a class="btn" asp-action="Edit" asp-route-bookid="@item.BookId">Edit</a>
+                        <a class="btn danger" asp-action="Delete" asp-route-bookid="@item.BookId">Delete</a>
+                        <a class="btn success" asp-controller="Cart" asp-action="Add" asp-route-bookid="@item.BookId">Add to Cart</a>
+                    </td>
+                </tr>
+            }
+        </table>
+
+    </div>
+</div>
